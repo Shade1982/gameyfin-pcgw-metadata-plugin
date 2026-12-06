@@ -14,7 +14,7 @@ import kotlin.test.assertTrue
 
 class PcGamingWikiPluginCompatibilityTest {
     @Test
-    fun `packaged plugin loads with Gameyfin 2_5_1 PluginContext`() {
+    fun `packaged plugin loads with Gameyfin 2_8_0 PluginContext`() {
         val pluginJar = File(requireNotNull(System.getProperty("pluginJar")))
         assertTrue(pluginJar.isFile)
 
@@ -46,7 +46,7 @@ class PcGamingWikiPluginCompatibilityTest {
         ) { proxy, method, args ->
             when (method.name) {
                 "getPluginId" -> "io.github.shade1982.gameyfin.plugins.pcgamingwiki"
-                "getPluginVersion" -> "0.1.8"
+                "getPluginVersion" -> "1.0.0"
                 "getDataDirectory" -> Path.of("build/plugin-smoke-test-data")
                 "getDataService" -> null
                 "toString" -> "PluginContext smoke-test proxy"
